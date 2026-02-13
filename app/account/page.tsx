@@ -27,7 +27,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth';
+import { authClient, tokenManager } from '@/lib/auth';
 import { z } from 'zod';
 
 // 비밀번호 변경 스키마
@@ -211,11 +211,15 @@ export default function AccountPage() {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
+      // Neon Auth 서버에 로그아웃 요청 (CORS 오류 가능성 있음)
       await authClient.signOut();
-      router.push('/auth');
     } catch (error) {
-      console.error('Logout error:', error);
-      setIsLoggingOut(false);
+      // CORS/Origin 오류 시에도 로컬 토큰은 삭제
+      console.warn('Server logout failed (possibly CORS), clearing local tokens:', error);
+    } finally {
+      // 로컬 토큰 강제 삭제 (CORS 오류와 무관하게 실행)
+      tokenManager.clearAll();
+      router.push('/auth');
     }
   };
 

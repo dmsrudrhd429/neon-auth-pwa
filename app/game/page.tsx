@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { GameUI } from './components/GameUI';
 import { GameIntro } from './components/GameIntro';
 import { useGameStore } from './store/gameStore';
-import { authClient } from '@/lib/auth';
+import { authClient, tokenManager } from '@/lib/auth';
 import { User, LogOut } from 'lucide-react';
 
 // 사용자별 게임 데이터 관리 키
@@ -79,7 +79,14 @@ export default function GamePage() {
 
   const handleLogout = async () => {
     try {
+      // Neon Auth 서버에 로그아웃 요청 (CORS 오류 가능성 있음)
       await authClient.signOut();
+    } catch (error) {
+      // CORS/Origin 오류 시에도 로컬 토큰은 삭제
+      console.warn('Server logout failed (possibly CORS), clearing local tokens:', error);
+    } finally {
+      // 로컬 토큰 강제 삭제 (CORS 오류와 무관하게 실행)
+      tokenManager.clearAll();
       setUserEmail(null);
       
       // 로컬 스토리지 정리
@@ -92,8 +99,6 @@ export default function GamePage() {
       setTimeout(() => {
         window.location.href = '/auth';
       }, 100);
-    } catch (error) {
-      console.error('Logout failed:', error);
     }
   };
   
