@@ -212,19 +212,19 @@ export default function HomePage() {
                 </>
               ) : (
                 <>
-                  <Link href="/auth">
+                  <Link href="/auth" className="block">
                     <Button 
-                      className="w-full h-12 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2"
+                      className="w-full h-12 !bg-blue-900 hover:!bg-blue-800 !text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2"
                     >
                       <Lock className="w-5 h-5" />
                       로그인하기
                       <ArrowRight className="w-4 h-4" />
                     </Button>
                   </Link>
-                  <Link href="/auth/signup">
+                  <Link href="/auth/signup" className="block">
                     <Button 
                       variant="outline"
-                      className="w-full h-12 border-slate-300 hover:bg-slate-50 font-semibold rounded-lg transition-all"
+                      className="w-full h-12 !border-slate-300 hover:!bg-slate-50 !text-slate-900 font-semibold rounded-lg transition-all"
                     >
                       회원가입
                     </Button>
