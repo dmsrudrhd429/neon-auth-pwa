@@ -1,0 +1,22 @@
+uid=1_0 RootWebArea "Neon Auth App" url="http://localhost:3000/auth"
+  uid=1_1 StaticText "환영합니다"
+  uid=1_2 StaticText "계정에 로그인하거나 새로 만들어보세요"
+  uid=1_3 tablist orientation="horizontal"
+    uid=1_4 tab "로그인" selectable selected
+    uid=1_5 tab "회원가입" selectable
+  uid=1_6 tabpanel "로그인"
+    uid=1_7 StaticText "이메일"
+    uid=1_8 textbox "이메일"
+    uid=1_9 StaticText "비밀번호"
+    uid=1_10 textbox "비밀번호"
+    uid=1_11 button
+    uid=1_12 button "비밀번호를 잊으셨나요?"
+    uid=1_13 button "로그인"
+  uid=1_14 StaticText "또는"
+  uid=1_15 button "Google로 계속하기"
+  uid=1_16 StaticText "계속 진행하면 서비스 약관 및 개인정보 처리방침에 동의하게 됩니다"
+  uid=1_17 region "Notifications alt+T" live="polite" relevant="additions text"
+  uid=1_18 button "Open Next.js Dev Tools" expandable haspopup="menu"
+  uid=1_19 button "Open issues overlay"
+  uid=1_20 button "Collapse issues badge"
+  uid=1_21 alert atomic live="assertive" relevant="additions text"
